@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://cp53ubniwwuwo"]
+
+[ext_resource type="Script" uid="uid://bct2c0n5r5faf" path="res://Scipts/hill_cipher.gd" id="1_hill"]
+[ext_resource type="Texture2D" uid="uid://cr1k7pct7qu6s" path="res://Assets/background.png" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://bil17e4ufdpeo" path="res://Assets/Pixel Game.otf" id="3_font"]
+[ext_resource type="Texture2D" uid="uid://dpqx52q8ga8bt" path="res://Assets/go-back-arrow-3.png" id="4_back"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bg"]
+texture = ExtResource("2_bg")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.721569, 0.623529, 0.992157, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 16
+
+[node name="HillCipher" type="Control" unique_id=80272957]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_right = -1.0
+script = ExtResource("1_hill")
+
+[node name="Panel" type="Panel" parent="." unique_id=696392117]
+layout_mode = 0
+offset_left = -12.0
+offset_right = 2509.0
+offset_bottom = 1820.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_bg")
+
+[node name="Title" type="Label" parent="Panel" unique_id=1508760677]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -221.5
+offset_top = 95.0
+offset_right = 221.5
+offset_bottom = 217.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 60
+text = "Hill Cipher"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Equation" type="Control" parent="." unique_id=933981310]
+anchors_preset = 0
+offset_left = 130.0
+offset_top = 470.0
+offset_right = 130.0
+offset_bottom = 470.0
+
+[node name="InfoBox" type="VBoxContainer" parent="." unique_id=1580178089]
+layout_mode = 0
+offset_left = 1481.0
+offset_top = 374.0
+offset_right = 2441.0
+offset_bottom = 374.0
+theme_override_constants/separation = 40
+
+[node name="Steps" type="Label" parent="." unique_id=1742264338]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 1050.0
+offset_right = 2400.0
+offset_bottom = 1300.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 50
+
+[node name="Status" type="Label" parent="." unique_id=1153185462]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 1400.0
+offset_right = 2400.0
+offset_bottom = 1500.0
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 45
+autowrap_mode = 3
+
+[node name="back" type="Button" parent="." unique_id=1425770572]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 87.0
+offset_right = 284.0
+offset_bottom = 223.0
+theme_override_icons/icon = ExtResource("4_back")
+
+[node name="Encrypt" type="Button" parent="." unique_id=122376390]
+layout_mode = 0
+offset_left = 1475.0
+offset_top = 1532.0
+offset_right = 1890.0
+offset_bottom = 1623.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Encrypt"
+
+[node name="Decrypt" type="Button" parent="." unique_id=1364170193]
+layout_mode = 0
+offset_left = 1956.0
+offset_top = 1533.0
+offset_right = 2371.0
+offset_bottom = 1624.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+disabled = true
+text = "Decrypt"
+
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Encrypt" to="." method="_on_encrypt_pressed"]
+[connection signal="pressed" from="Decrypt" to="." method="_on_decrypt_pressed"]
